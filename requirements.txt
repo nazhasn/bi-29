@@ -1,4 +1,0 @@
-streamlit>=1.52
-pandas
-plotly
-scikit-learn
