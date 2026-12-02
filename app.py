@@ -37,11 +37,11 @@ AMBER = "#fbbf24"
 ORANGE = "#fb923c"
 BLUE = "#60a5fa"
 ROSE = "#fb7185"
-SLATE = "#475569"          # muted color for non-highlighted bars
+SLATE = "#8195b8"          # muted color for non-highlighted bars
 PALETTE = [CYAN, PINK, VIOLET, LIME, AMBER, ORANGE, BLUE, "#34d399"]
-TEXT = "#e5e7eb"
-MUTED = "#94a3b8"
-GRID = "rgba(148,163,184,0.14)"
+TEXT = "#f8fafc"
+MUTED = "#cbd5e1"
+GRID = "rgba(148,163,184,0.24)"
 FONT = "Inter, Segoe UI, system-ui, -apple-system, sans-serif"
 
 # Heatmap scale: deep indigo -> violet -> pink -> orange
@@ -94,11 +94,11 @@ header[data-testid="stHeader"] {background: transparent;}
   -webkit-background-clip: text; background-clip: text;
   -webkit-text-fill-color: transparent;
 }
-.banner p {color: #cbd5e1 !important; margin: 8px 0 0 0;
+.banner p {color: #e2e8f0 !important; margin: 8px 0 0 0;
   font-size: clamp(0.85rem, 1.4vw, 1.05rem);}
 .chips {display: flex; flex-wrap: wrap; gap: 8px; margin-top: 12px;}
 .chip {font-size: 0.74rem; font-weight: 700; padding: 4px 12px; border-radius: 999px;
-  color: #c4b5fd; background: rgba(167,139,250,0.12);
+  color: #ddd6fe; background: rgba(167,139,250,0.12);
   border: 1px solid rgba(167,139,250,0.28);}
 
 /* ===== card grids (re-flow automatically on any screen) ===== */
@@ -117,17 +117,17 @@ header[data-testid="stHeader"] {background: transparent;}
 .kpi::before {content: ""; position: absolute; left: 0; right: 0; top: 0;
   height: 4px; border-radius: 16px 16px 0 0; background: var(--accent);}
 .kpi:hover {transform: translateY(-4px);}
-.kpi-label {color: #94a3b8 !important; font-size: 0.72rem; font-weight: 700;
+.kpi-label {color: #cbd5e1 !important; font-size: 0.72rem; font-weight: 700;
   letter-spacing: 0.09em; text-transform: uppercase;}
 .kpi-value {color: var(--accent) !important; font-size: clamp(1.45rem, 2.4vw, 2.1rem);
   font-weight: 800; margin-top: 6px; line-height: 1.1; overflow-wrap: anywhere;}
-.kpi-sub {color: #7c8aa0 !important; font-size: 0.76rem; margin-top: 6px;}
+.kpi-sub {color: #b6c2d4 !important; font-size: 0.76rem; margin-top: 6px;}
 
 .sec {display: flex; align-items: center; gap: 12px; margin: 26px 0 4px 0;}
 .sec-bar {flex: none; width: 6px; height: 26px; border-radius: 4px; background: var(--accent);}
 .sec-title {font-size: clamp(1.1rem, 2vw, 1.4rem); font-weight: 800;
   color: var(--accent); letter-spacing: -0.01em;}
-.sec-desc {color: #94a3b8; font-size: 0.88rem; margin: 0 0 12px 18px;}
+.sec-desc {color: #cbd5e1; font-size: 0.88rem; margin: 0 0 12px 18px;}
 
 .insight {
   border-radius: 14px; padding: 16px 20px; min-width: 0;
@@ -135,11 +135,11 @@ header[data-testid="stHeader"] {background: transparent;}
   border: 1px solid rgba(255,255,255,0.06); border-left: 5px solid var(--accent);
   box-shadow: 0 10px 24px rgba(0,0,0,0.35);
 }
-.insight-k {color: #94a3b8; font-size: 0.72rem; font-weight: 700;
+.insight-k {color: #cbd5e1; font-size: 0.72rem; font-weight: 700;
   letter-spacing: 0.08em; text-transform: uppercase;}
 .insight-v {color: var(--accent); font-size: clamp(1.25rem, 2vw, 1.6rem);
   font-weight: 800; margin-top: 4px; overflow-wrap: anywhere;}
-.insight-s {color: #cbd5e1; font-size: 0.88rem; margin-top: 4px;}
+.insight-s {color: #f1f5f9; font-size: 0.88rem; margin-top: 4px;}
 
 .badge {display: inline-block; padding: 8px 20px; border-radius: 999px;
   font-weight: 800; letter-spacing: 0.05em; color: #0a101e;
@@ -153,7 +153,7 @@ div[data-testid="stVerticalBlockBorderWrapper"] {
 }
 .ct {font-size: 1.02rem; font-weight: 800; color: var(--accent, #e5e7eb);
   line-height: 1.25; margin: 2px 0 0 2px;}
-.cs {font-size: 0.8rem; color: #94a3b8; margin: 2px 0 4px 2px;}
+.cs {font-size: 0.8rem; color: #cbd5e1; margin: 2px 0 4px 2px;}
 div[data-testid="stPlotlyChart"] {width: 100%; max-width: 100%; overflow: hidden;}
 
 /* ===== tabs, buttons ===== */
@@ -168,6 +168,35 @@ div[data-baseweb="tab-list"] {overflow-x: auto;}
 }
 .stDownloadButton button:hover {filter: brightness(1.12); color: white;}
 hr {border-color: rgba(148,163,184,0.2) !important;}
+
+/* ===== highlighted chart legends ===== */
+div[data-testid="stPlotlyChart"] .legend .bg {
+  fill: rgba(99,102,241,0.22) !important;
+  stroke: rgba(167,139,250,0.85) !important; stroke-width: 1.5px !important;
+  rx: 10px; ry: 10px;
+}
+div[data-testid="stPlotlyChart"] .legend text {
+  fill: #ffffff !important; font-weight: 700 !important;
+  paint-order: stroke; stroke: rgba(10,16,30,0.6); stroke-width: 2px;
+}
+div[data-testid="stPlotlyChart"] .legend .traces:hover .legendtext {
+  fill: #22d3ee !important;
+}
+div[data-testid="stPlotlyChart"] .legend .legendpoints path,
+div[data-testid="stPlotlyChart"] .legend .legendpoints rect {
+  stroke: #ffffff !important; stroke-width: 1.5px !important;
+}
+
+/* ===== readability boost for Streamlit's built-in text ===== */
+[data-testid="stCaptionContainer"], .stCaption, small {
+  color: #cbd5e1 !important; opacity: 1 !important;
+}
+[data-testid="stWidgetLabel"] p, [data-testid="stWidgetLabel"] label,
+[data-testid="stSidebar"] label, [data-testid="stSidebar"] p {
+  color: #f1f5f9 !important; opacity: 1 !important; font-weight: 600;
+}
+button[data-baseweb="tab"] {color: #cbd5e1; opacity: 1;}
+[data-testid="stExpander"] summary p {color: #f1f5f9 !important;}
 
 /* ===== phones ===== */
 @media (max-width: 640px) {
@@ -224,7 +253,7 @@ def insight_grid(items):
 
 def tidy(fig, height=340, legend=False, percent=False, bottom=None):
     # One clean dark look for every chart. No titles inside the figure.
-    pad_bottom = bottom if bottom is not None else (56 if legend else 10)
+    pad_bottom = bottom if bottom is not None else (70 if legend else 10)
     fig.update_layout(
         template="plotly_dark",
         autosize=True,
@@ -235,9 +264,14 @@ def tidy(fig, height=340, legend=False, percent=False, bottom=None):
         plot_bgcolor="rgba(0,0,0,0)",
         colorway=PALETTE,
         font=dict(color=TEXT, size=12, family=FONT),
-        legend=dict(orientation="h", yanchor="top", y=-0.12, x=0.5,
-                    xanchor="center", font=dict(size=11, color=TEXT),
-                    bgcolor="rgba(0,0,0,0)"),
+        legend=dict(orientation="h", yanchor="top", y=-0.14, x=0.5,
+                    xanchor="center",
+                    font=dict(size=13, color="#ffffff", family=FONT),
+                    bgcolor="rgba(99,102,241,0.22)",
+                    bordercolor="rgba(167,139,250,0.85)", borderwidth=1.5,
+                    itemsizing="constant", itemwidth=40,
+                    tracegroupgap=8, itemclick="toggleothers",
+                    itemdoubleclick=False),
         hoverlabel=dict(bgcolor="#0f172a", font=dict(color="#ffffff")),
         dragmode=False,
     )
@@ -805,7 +839,7 @@ else:
                 f'<div style="text-align:center; padding-bottom:8px;">'
                 f'<span class="badge" style="--accent:{tone_color}; '
                 f'--glow:{tone_color}88;">{tone}</span>'
-                f'<div style="color:#cbd5e1; margin-top:10px;">{tone_text}</div>'
+                f'<div style="color:#f1f5f9; margin-top:10px;">{tone_text}</div>'
                 f'</div>', unsafe_allow_html=True)
     with m2:
         lo, hi = int(data["discount"].min()), int(data["discount"].max())
@@ -870,3 +904,4 @@ else:
             "4. Changing several inputs together makes it harder to "
             "interpret which change drove the difference."
         )
+        
